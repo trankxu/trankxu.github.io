@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuankai Trank Xu</title>
+<meta name="claude:search" content="A personal academic homepage for a machine learning researcher working on medical imaging. It opens with a deep green band beside a framed portrait, then lists research themes, publications with venue links, education, hobbies and a photo gallery with a climbing clip. Similar to a researcher's personal website or academic portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0c1a14);--ink:light-dark(#11201a,#eef1ea);--soft:light-dark(#4b5a52,#a9b8ae);
+--ever:#143326;--ever2:#1d4535;--ivory:#f6f3ea;--red:#c8231c;--line:light-dark(#e4e1d7,#22382d);--card:light-dark(#fff,#112319)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,88px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ever) 92%,transparent);backdrop-filter:blur(8px);color:var(--ivory)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav b{font-family:Fraunces,serif;font-weight:600;font-size:19px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap;flex:none}
+nav .links a:hover,nav .links a:focus-visible{background:#ffffff1f;outline:none}
+.hero{background:var(--ever);color:var(--ivory)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero figure{margin:0;position:relative}
+.hero figure img{display:block;width:100%;aspect-ratio:10/11;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px #00000055}
+.hero figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--red);border-radius:22px;z-index:-1}
+.hero figure{z-index:0;isolation:isolate}
+.hero .txt{max-width:600px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.01em}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;margin-top:14px;opacity:.85}
+.hero p{font-size:clamp(17px,1.5vw,19px);margin:22px 0 28px;color:#e6ebe4}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid #ffffff66;color:var(--ivory)}
+.btn.p{background:var(--red);border-color:var(--red)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--ivory);outline-offset:2px}
+.btn svg{width:17px;height:17px;fill:currentColor}
+.stats{background:var(--ivory);color:var(--ever);border-bottom:1px solid #e4e1d7}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:28px}
+.stats div b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,4vw,44px);line-height:1}
+.stats div span{font-size:14px;color:#4b5a52}
+.note{font-size:13px;color:var(--soft)}
+.stats .note{grid-column:1/-1;margin:0;color:#5d6b63}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:12px}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 36px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about .big{font-family:Fraunces,serif;font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:0}
+.about p{margin:0 0 14px;max-width:66ch}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.theme{background:var(--ever);color:var(--ivory);border-radius:18px;padding:26px 24px;position:relative;overflow:hidden}
+.theme:nth-child(2){background:var(--ever2)}
+.theme:nth-child(3){background:var(--red)}
+.theme h3{font-size:22px;margin:14px 0 8px}
+.theme p{margin:0;color:#e8ece6;font-size:15.5px}
+.theme svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.6}
+.pubs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pub{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.yr{font-family:Fraunces,serif;font-size:28px;line-height:1;color:var(--red)}
+.pub h3{font-family:"Instrument Sans",sans-serif;font-size:18px;line-height:1.35;font-weight:600;margin-bottom:6px}
+.pub .au{font-size:15px;color:var(--soft);margin:0 0 6px}
+.pub .au strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ever) 12%,transparent);color:var(--ink)}
+.tag.first{background:var(--red);color:#fff}
+.pub a.doi{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.pub a.doi:hover,.pub a.doi:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.cite{font-size:13px;color:var(--soft)}
+.exp{background:var(--ever);color:var(--ivory)}
+.exp .lede{color:#bccbc1}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;position:relative}
+.stop{padding:0 22px 8px 0;position:relative}
+.stop::before{content:"";display:block;height:2px;background:#ffffff33;margin:0 0 22px 18px}
+.stop i{position:absolute;left:0;top:-8px;width:18px;height:18px;border-radius:50%;background:var(--ivory);border:4px solid var(--ever)}
+.stop.now i{background:var(--red);box-shadow:0 0 0 4px #c8231c55}
+.stop .when{font-size:14px;color:#bccbc1;margin:0}
+.stop h3{font-size:24px;margin:6px 0 8px}
+.stop p{margin:0;font-size:15.5px;color:#dfe6df}
+.ask{margin-top:36px;padding:18px 20px;border:1.5px dashed #ffffff55;border-radius:14px;font-size:15px;color:#dfe6df;max-width:720px}
+footer{background:var(--ivory);color:var(--ever)}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+footer img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 24px #14332633}
+footer h2{color:var(--ever);font-size:clamp(28px,3.4vw,40px)}
+footer .btn{color:var(--ever);border-color:#14332640}
+footer .btn.p{color:#fff}
+footer small{display:block;margin-top:22px;color:#5d6b63;font-size:13px}
+.hob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:40px}
+.hob div{border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.hob svg{width:40px;height:40px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hob h3{font-size:20px;margin:10px 0 4px}.hob p{margin:0;font-size:15px;color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-auto-flow:dense;gap:12px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--ever)}
+.gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:#0d2219cc;color:var(--ivory);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero figure{order:-1;max-width:420px;margin-right:18px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:150px!important}
+ .gal .w2{grid-column:span 2!important}.gal .h2{grid-row:span 2}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about{grid-template-columns:minmax(0,1fr)}
+ .pub{grid-template-columns:minmax(0,1fr)}
+ .pub .yr{font-size:22px}
+ nav .links a:nth-child(n+4){display:none}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Trank Xu</b><div class="links"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#life">Life</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero">
+ <div class="wrap"><div class="txt">
+  <h1>Chuankai “Trank” Xu<span>PhD student in Data Science, University of Virginia</span></h1>
+  <p>I build learning systems that read medical images reliably with few labels, from semi-supervised and causality-driven classification to robust cardiac MRI diagnosis. Off the clock, you’ll find me jumping out of planes, on a climbing wall, or chasing snow and waves.</p>
+  <div class="btns">
+   <a class="btn p" href="https://scholar.google.com/citations?user=9pt67icAAAAJ"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.5 9.6V16c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.4L12 16l-6.5-3.4z"/></svg>Google Scholar</a>
+   <a class="btn" href="https://www.linkedin.com/in/chuankai-trank-xu-2158041a6/"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.95h-4v-5.27c0-1.26-.02-2.88-1.75-2.88-1.76 0-2.03 1.37-2.03 2.79v5.36h-4v-11.5z"/></svg>LinkedIn</a>
+  </div>
+ </div>
+ <figure><img src="img/portrait.jpg" alt="Chuankai Trank Xu in front of a white cast-iron fountain under evergreen oaks"></figure>
+ </div>
+</header>
+
+<section class="stats"><div class="wrap">
+ <div><b>6</b><span>papers and preprints</span></div>
+ <div><b>4</b><span>as first author</span></div>
+ <div><b>2</b><span>IEEE venues, ICME and JBHI</span></div>
+ <div><b>6</b><span>sports I’ll happily try with you</span></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+ <p class="big">Making medical AI work when labels are scarce and data is messy.</p>
+ <div>
+  <p>My research sits where deep learning meets clinical imaging. A recurring question in my work is how to get trustworthy predictions from limited annotations: through consistency between models that teach each other, through causal structure that separates real signal from confounders, and through motion cues that keep cardiac MRI diagnosis robust across hospitals and scanners.</p>
+  <p>Along the way I have also worked on retrieval-augmented language models, building a compressor that keeps retrieved context faithful while making it shorter. I have collaborated with groups at the University of Virginia, Tianjin University, SIAT (Chinese Academy of Sciences), SUSTech and Shenzhen University, along with clinicians across the US and South America.</p>
+ </div>
+</div></section>
+
+<section class="band" id="research" style="padding-top:0"><div class="wrap">
+ <h2>Research themes</h2>
+ <p class="lede">Three threads that run through the publications below.</p>
+ <div class="themes">
+  <div class="theme"><svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="9"/><circle cx="32" cy="24" r="9"/><path d="M24 17v14"/></svg><h3>Semi-supervised learning</h3><p>Mutual teaching and cross-structural consistency so that unlabeled scans carry real training signal.</p></div>
+  <div class="theme"><svg viewBox="0 0 48 48"><path d="M8 34c6 0 6-8 12-8s6 8 12 8 6-8 8-8"/><path d="M8 18c6 0 6-8 12-8s6 8 12 8 6-8 8-8" opacity=".55"/><circle cx="24" cy="40" r="2.5"/></svg><h3>Causal &amp; robust diagnosis</h3><p>Disentangling causal features from confounders, including motion-guided multi-view cine cardiac MRI.</p></div>
+  <div class="theme"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="20" height="26" rx="3"/><path d="M13 17h10M13 22h10M13 27h6"/><path d="M32 18h8M32 24h6M32 30h8"/></svg><h3>Retrieval-augmented LMs</h3><p>Two-stage consistency learning to compress retrieved passages without losing what matters.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="publications" style="padding-top:0"><div class="wrap">
+ <h2>Publications</h2>
+ <p class="lede">Most recent first. Full and up-to-date list on <a href="https://scholar.google.com/citations?user=9pt67icAAAAJ">Google Scholar</a>.</p>
+ <ol class="pubs" id="pubs"></ol>
+</div></section>
+
+<section class="band exp" id="education"><div class="wrap">
+ <h2>Education</h2>
+ <p class="lede">From computer science to data science.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="life"><div class="wrap">
+ <h2>Beyond the lab</h2>
+ <p class="lede">I like sports that come with a view, a rush, or both.</p>
+ <div class="hob" id="hob"></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <img src="img/head.jpg" alt="Portrait of Chuankai Trank Xu">
+ <div>
+  <h2>Let’s talk research</h2>
+  <p style="margin:8px 0 20px;max-width:60ch">Open to collaborations on medical imaging, label-efficient learning and trustworthy clinical AI.</p>
+  <div class="btns">
+   <a class="btn p" href="https://scholar.google.com/citations?user=9pt67icAAAAJ">Google Scholar</a>
+   <a class="btn" href="https://www.linkedin.com/in/chuankai-trank-xu-2158041a6/">LinkedIn</a>
+  </div>
+  <small>© 2026 Chuankai Trank Xu</small>
+ </div>
+</div></footer>
+
+<script>
+{
+const me='Chuankai Xu';
+const P=[
+ {y:2026,t:'Motion-Guided Causal Disentanglement for Robust Multi-View Cine Cardiac MRI Diagnosis',a:'Chuankai Xu, Cristiane Carvalho Singulane, Mohammad Abuannadi, Stephen Chandler, Jeremy A. Slivnick, Karolina M. Zaręba, Jane J. Cao, Vidya Nadig, Fabio Fernandes, Seth Uretsky, Diego Pérez de Arenaza, Amit Patel, Jianxin Xie',v:'arXiv preprint',d:'https://doi.org/10.48550/arxiv.2606.04414',f:1},
+ {y:2026,t:'Semi-supervised Medical Image Classification Made Easier with Causality-Driven Learning',a:'Chuankai Xu, Junhao Li, Y. G. Liu, Ruxin Wang',v:'IEEE Journal of Biomedical and Health Informatics (JBHI)',d:'https://doi.org/10.1109/jbhi.2026.3696015',f:1},
+ {y:2025,t:'Mutual Teaching: Semi-supervised Medical Image Classification with Cross Structural Consistency Learning',a:'Chuankai Xu, Junhao Li, Ruxin Wang',v:'IEEE International Conference on Multimedia and Expo (ICME)',d:'https://doi.org/10.1109/icme59968.2025.11209179',f:1},
+ {y:2024,t:'Enhancing Retrieval-Augmented LMs with a Two-Stage Consistency Learning Compressor',a:'Chuankai Xu, Dongming Zhao, Bo Wang, Hanwen Xing',v:'International Conference on Intelligent Computing (ICIC), LNCS',d:'https://doi.org/10.1007/978-981-97-5669-8_42',f:1},
+ {y:2023,t:'Artificial intelligence-based identification of brain CT medical images',a:'Ruiquan Chen, Yuwei Cai, Jiaxi Wu, Hao Liu, Peng Zheng, Yi Xie, Chuankai Xu, Peng Xiao',v:'Applied Optics and Photonics China: Biomedical Optics (AOPC), SPIE',d:'https://doi.org/10.1117/12.2652045'},
+ {y:2022,t:'Brain hematoma segmentation based on deep learning and data analysis',a:'Hao Liu, Yufeng Yuan, Yijia Zeng, Yuwei Cai, Ruiquan Chen, Chuankai Xu, Yi Xie, Peng Xiao',v:'ITM Web of Conferences',d:'https://doi.org/10.1051/itmconf/20224501037'}
+];
+const E=[
+ {w:'2021 – 2024',h:'Tianjin University',p:'M.S. in Computer Science. Semi-supervised medical image classification with SIAT and SUSTech collaborators, and retrieval-augmented language models.'},
+ {w:'2025 – 2029 (expected)',h:'University of Virginia',p:'Ph.D. in Data Science. Robust multi-view cine cardiac MRI diagnosis with a multi-center clinical team.',now:1}
+];
+const ic={
+ sky:'<path d="M6 22a18 12 0 0 1 36 0"/><path d="M6 22l18 14 18-14M15 21l9 15 9-15M24 10v26"/><circle cx="24" cy="40" r="3"/>',
+ climb:'<path d="M8 42 22 8l18 34z"/><path d="M22 8l-4 12 6 4-3 8"/><circle cx="30" cy="22" r="2"/><circle cx="16" cy="32" r="2"/>',
+ bad:'<path d="M14 34 32 16"/><ellipse cx="35" cy="13" rx="7" ry="9" transform="rotate(45 35 13)"/><path d="M10 38l4-4"/><path d="M38 34l-4 6h8z"/>',
+ soc:'<circle cx="24" cy="24" r="16"/><path d="m24 16 7 5-3 8h-8l-3-8z"/><path d="M24 8v8M31 21l9-4M28 29l5 8M20 29l-5 8M17 21l-9-4"/>',
+ surf:'<path d="M4 34c6 0 6-4 12-4s6 4 12 4 6-4 12-4 4 2 4 2"/><path d="M6 26c8-14 22-18 34-16-4 8-14 16-28 18"/>',
+ ski:'<path d="M6 36l36 6M12 30l24 8"/><circle cx="30" cy="10" r="3"/><path d="M28 14l-6 8 6 4-2 8M22 22l-6 4"/>'};
+const H=[['sky','Skydiving','The best view there is, from the open door.'],['climb','Climbing','Reading a wall is a lot like reading a problem.'],['bad','Badminton','Quick feet, quicker rallies.'],['soc','Soccer','Always up for a game.'],['surf','Surfing','Patience, then one good wave.'],['ski','Skiing','Winter is for the mountains.']];
+document.getElementById('hob').innerHTML=H.map(([k,t,d])=>`<div><svg viewBox="0 0 48 48">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+const G=[
+ {s:'img/skydive.jpg',a:'Suited up for a tandem skydive on a clear blue day',c:'Ready to jump',k:'w2'},
+ {v:'img/climb.mp4',s:'img/climb.jpg',a:'Climbing a bouldering wall',c:'On the wall',k:'h2'},
+ {s:'img/oaks.jpg',a:'Sitting on an avenue lined with live oaks',c:'Under the oaks',k:'w2'},
+ {s:'img/range.jpg',a:'At an indoor shooting range',c:'At the range',k:'h2'},
+ {s:'img/bench.jpg',a:'Relaxing on a park bench in the sun',c:'Slow afternoon',k:'w2'},
+ {s:'img/fountain.jpg',a:'In front of a white fountain decorated for the holidays',c:'Holiday fountain',k:''}
+];
+document.getElementById('gal').innerHTML=G.map(g=>`<figure class="${g.k}">${g.v?`<video src="${g.v}" poster="${g.s}" autoplay muted loop playsinline aria-label="${g.a}"></video>`:`<img src="${g.s}" alt="${g.a}" loading="lazy">`}<figcaption>${g.c}</figcaption></figure>`).join('');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('pubs').innerHTML=P.map(p=>`<li class="pub"><div class="yr">${p.y}</div><div><h3>${esc(p.t)}</h3><p class="au">${esc(p.a).replace(me,'<strong>'+me+'</strong>')}</p><div class="tags"><span class="tag">${esc(p.v)}</span>${p.f?'<span class="tag first">First author</span>':''}</div></div><a class="doi" href="${p.d}">Paper ↗</a></li>`).join('');
+document.getElementById('tl').innerHTML=E.map(e=>`<div class="stop${e.now?' now':''}"><i></i><p class="when">${e.w}</p><h3>${e.h}</h3><p>${e.p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
