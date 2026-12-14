@@ -219,7 +219,7 @@ const G=[
  {s:'img/oaks.jpg',a:'Sitting on an avenue lined with live oaks',c:'Under the oaks',k:'w2'},
  {s:'img/range.jpg',a:'At an indoor shooting range',c:'At the range',k:'h2'},
  {s:'img/bench.jpg',a:'Relaxing on a park bench in the sun',c:'Slow afternoon',k:'w2'},
- {s:'img/fountain.jpg',a:'In front of a white fountain decorated for the holidays',c:'Holiday fountain',k:''}
+ {s:'img/fountain.jpg',a:'In front of a white fountain decorated for the holidays',c:'Holiday fountain',k:'w2'}
 ];
 document.getElementById('gal').innerHTML=G.map(g=>`<figure class="${g.k}">${g.v?`<video src="${g.v}" poster="${g.s}" autoplay muted loop playsinline aria-label="${g.a}"></video>`:`<img src="${g.s}" alt="${g.a}" loading="lazy">`}<figcaption>${g.c}</figcaption></figure>`).join('');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
